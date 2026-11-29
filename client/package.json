@@ -41,7 +41,7 @@
 	},
 	"dependencies": {
 		"@imagekit/nodejs": "^7.10.0",
-		"@internationalized/date": "^3.12.2",
+		"@internationalized/date": "^3.12.4",
 		"@sveltejs/adapter-node": "^5.5.4",
 		"@tiptap/core": "^3.29.0",
 		"@tiptap/extension-bubble-menu": "^3.29.0",
