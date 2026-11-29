@@ -14,7 +14,7 @@
     "dotenv": "^17.4.2",
     "express": "^4.22.2",
     "node-addon-api": "^8.8.0",
-    "node-gyp": "^12.3.0",
+    "node-gyp": "^13.1.0",
     "qrcode": "^1.5.3",
     "tsx": "^4.20.6"
   },
