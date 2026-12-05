@@ -1138,10 +1138,8 @@
   class="
     relative min-h-screen
     overflow-hidden
-    bg-linear-to-b
-    from-[#8fb2d8]
-    via-[#dce8f5]
-    to-[#8fb2d8]
+    bg-[linear-gradient(to_bottom,#ffffff_0%,#8fb2d8_14%,#dce8f5_50%,#8fb2d8_86%,#ffffff_100%)]
+    max-sm:bg-[linear-gradient(to_bottom,#ffffff_0%,#8fb2d8_14%,#dce8f5_50%,#8fb2d8_70%,#dce8f5_86%,#ffffff_100%)]
     px-4 pb-24 pt-24
     sm:px-7 sm:pt-28
     lg:px-12 lg:pb-32
@@ -1153,10 +1151,52 @@
     class="
       pointer-events-none
       absolute inset-x-0 top-0
-      h-48
+      h-40
       bg-linear-to-b
-      from-white/25
+      from-white
+      via-white/60
       to-transparent
+      sm:h-56
+    "
+  ></div>
+
+  <div
+    aria-hidden="true"
+    class="
+      pointer-events-none
+      absolute -inset-x-10 -top-12
+      h-24
+      bg-white
+      blur-2xl
+      sm:h-32
+    "
+  ></div>
+
+  <div
+    aria-hidden="true"
+    class="
+      pointer-events-none
+      absolute inset-x-0 bottom-0
+      z-20 h-40
+      bg-linear-to-t
+      from-white
+      via-white/60
+      to-transparent
+      max-sm:h-64
+      max-sm:via-white/35
+      sm:h-56
+    "
+  ></div>
+
+  <div
+    aria-hidden="true"
+    class="
+      pointer-events-none
+      absolute -inset-x-10 -bottom-12
+      z-20 h-24
+      bg-white
+      blur-2xl
+      sm:h-32
     "
   ></div>
 

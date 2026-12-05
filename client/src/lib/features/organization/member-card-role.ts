@@ -10,8 +10,22 @@ const fallbackRoles: Partial<Record<OrganizationMember['position_type'], string>
 };
 
 export function memberCardRole({ position, position_type }: OrganizationMember): string {
-  if (position_type === 'DIRJEN' || position_type === 'DIRECTOR_GENERAL') {
+  const trimmedPosition = position?.trim() ?? '';
+
+  if (
+    position_type === 'DIRJEN' ||
+    position_type === 'DIRECTOR_GENERAL' ||
+    /^direktur jend(e)?ral\b/i.test(trimmedPosition)
+  ) {
     return 'Direktur Jenderal';
   }
-  return position?.trim() || fallbackRoles[position_type] || position_type;
+
+  if (
+    position_type === 'KABIRO' ||
+    /^kepala biro\b/i.test(trimmedPosition)
+  ) {
+    return 'Kepala Biro';
+  }
+
+  return trimmedPosition || fallbackRoles[position_type] || position_type;
 }

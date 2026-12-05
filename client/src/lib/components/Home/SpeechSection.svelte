@@ -131,7 +131,9 @@
 
       gsap.set(bookFrame, {
         autoAlpha: 0,
-        y: 24
+        y: 40,
+        scale: 0.94,
+        filter: 'blur(8px)'
       });
 
       gsap.set(bookControls, {
@@ -139,23 +141,20 @@
         y: 18
       });
 
-      gsap
+      const revealTimeline = gsap
         .timeline({
-          scrollTrigger: {
-            trigger: speechSection,
-            start: 'top 80%',
-            once: true,
-            invalidateOnRefresh: true
-          }
+          paused: true
         })
         .call(() => playBookSound(), [], 0)
         .to(bookFrame, {
           autoAlpha: 1,
           y: 0,
-          duration: 0.55,
+          scale: 1,
+          filter: 'blur(0px)',
+          duration: 0.8,
           ease: 'power3.out',
           clearProps:
-            'transform,opacity,visibility'
+            'transform,opacity,visibility,filter'
         })
         .to(
           bookControls,
@@ -167,8 +166,39 @@
             clearProps:
               'transform,opacity,visibility'
           },
-          '-=0.3'
+          '-=0.35'
         );
+
+      const startReveal = (): void => {
+        ScrollTrigger.create({
+          trigger: speechSection,
+          start: 'top 80%',
+          once: true,
+          invalidateOnRefresh: true,
+          onEnter: () => {
+            revealTimeline.play();
+          }
+        });
+      };
+
+      if (
+        (window as Window & { __heroRevealed?: boolean }).__heroRevealed
+      ) {
+        startReveal();
+      } else {
+        const handleHeroEnter = (): void => {
+          window.removeEventListener(
+            'hero-bottom-enter',
+            handleHeroEnter
+          );
+          gsap.delayedCall(0.45, startReveal);
+        };
+
+        window.addEventListener(
+          'hero-bottom-enter',
+          handleHeroEnter
+        );
+      }
     }, speechSection);
 
     const handleKeydown = (

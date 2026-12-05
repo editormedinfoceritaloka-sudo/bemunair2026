@@ -190,6 +190,8 @@
       class="
         mt-6 w-full
         will-change-[opacity,transform]
+        [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]
+        [-webkit-mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]
         sm:mt-8
         md:mt-10
       "

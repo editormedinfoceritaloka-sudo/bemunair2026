@@ -34,6 +34,7 @@
   onMount(() => {
     if (introPlayed) {
       finishIntro();
+      (window as Window & { __heroRevealed?: boolean }).__heroRevealed = true;
 
       gsap.set(introOverlay, {
         autoAlpha: 0,
@@ -57,6 +58,10 @@
         y: 0,
         filter: 'none'
       });
+
+      window.dispatchEvent(
+        new CustomEvent('hero-bottom-enter')
+      );
 
       return;
     }
@@ -278,6 +283,7 @@
         )
         .call(
           () => {
+            (window as Window & { __heroRevealed?: boolean }).__heroRevealed = true;
             window.dispatchEvent(
               new CustomEvent('hero-bottom-enter')
             );
@@ -545,6 +551,28 @@
 
   .hero-tagline {
     font-size: clamp(0.95rem, 1.65vw, 1.35rem);
+  }
+
+  @media (max-width: 39.99rem) {
+    .hero {
+      --hero-wave-space: clamp(4.5rem, 22vw, 6rem);
+      min-height: 0;
+      padding-block: 5.5rem var(--hero-wave-space);
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 10vw, 2.5rem);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 5vw, 1.25rem);
+    }
+
+    .hero-tagline {
+      max-width: 19rem;
+      font-size: 0.8rem;
+      line-height: 1.55;
+    }
   }
 
   @media (min-width: 40rem) {

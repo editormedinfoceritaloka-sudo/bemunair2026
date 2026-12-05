@@ -71,10 +71,20 @@
   ): string {
     if (pathType !== 'kementerian') return title;
 
-    return title
+    const shortTitle = title
       .replace(/^Kementerian\s+/i, '')
       .replace(/^Menteri\s+/i, '')
       .trim();
+
+    if (/^direktur jend(e)?ral\b/i.test(shortTitle)) {
+      return 'DIREKTUR JENDRAL';
+    }
+
+    if (/^kepala biro\b/i.test(shortTitle)) {
+      return 'KEPALA BIRO';
+    }
+
+    return shortTitle;
   }
 
   function toCabinetItem(
@@ -572,7 +582,11 @@
 >
   <div
     bind:this={viewport}
-    class="relative w-full touch-pan-y select-none overflow-hidden opacity-0"
+    class="
+      relative w-full touch-pan-y select-none overflow-hidden opacity-0
+      [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]
+      [-webkit-mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]
+    "
   >
     {#if cabinetItems.length > 0}
       <div
